@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Cutiee 💗</title>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Content */
+#content {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-4deg);
+    text-align: center;
+    color: white;
+    width: 80%;
+    max-width: 520px;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+#timer {
+    font-size: 28px;
+    margin: 15px 0;
+    letter-spacing: 3px;
+}
+
+p {
+    font-size: 15px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+#heartCanvas { z-index: 1; }
+#bgCanvas { z-index: 0; }
+</style>
+</head>
+
+<body>
+
+<canvas id="bgCanvas"></canvas>
+<canvas id="heartCanvas"></canvas>
+
+<div id="content">
+    <h1>Happy birthday maah beautiful babyy🤭✨ ♡</h1>
+    <div id="timer"></div>
+
+    <p>
+       I'm So glad to be one of the people gets to say this to youu🫂💗🌷<br>
+       I Luvv uhh always forever and ever melii cutiee mwaahh💗🫂🫶✨ilysm💗💗<br><br>
+        Happy Birthday Mahreen💗 ♡<br>
+        - Yours Loving Pratyush/Mace✨💗🌷🫂
+    </p>
+</div>
+
+<script>
+// 🎯 CHANGE DATE HERE
+let birthday = new Date("2026-04-16 00:00:00").getTime();
+
+setInterval(() => {
+    let now = new Date().getTime();
+    let diff = birthday - now;
+
+    let d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    let h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    let m = Math.floor((diff / (1000 * 60)) % 60);
+    let s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("timer").innerHTML =
+        `${d} days ${h} hours ${m} minutes ${s} seconds`;
+}, 1000);
+
+// ❤️ BIG DOTTED HEART
+const canvas = document.getElementById("heartCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let points = [];
+
+for (let i = 0; i < 400; i++) {
+    let t = (i / 400) * Math.PI * 2;
+
+    let x = 18 * Math.pow(Math.sin(t), 3);
+    let y =
+        15 * Math.cos(t) -
+        6 * Math.cos(2 * t) -
+        3 * Math.cos(3 * t) -
+        Math.cos(4 * t);
+
+    points.push({ x, y, offset: Math.random() * 10 });
+}
+
+function drawHeart() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    points.forEach(p => {
+        let scale = 20; // BIG heart
+
+        let x = p.x * scale + canvas.width / 2;
+        let y = -p.y * scale + canvas.height / 2;
+
+        let size = 1.5 + Math.sin(Date.now() * 0.004 + p.offset) * 1.2;
+
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+
+        ctx.fillStyle = "#ff6b81";
+        ctx.shadowColor = "#ff6b81";
+        ctx.shadowBlur = 12;
+
+        ctx.fill();
+    });
+
+    requestAnimationFrame(drawHeart);
+}
+
+drawHeart();
+
+// ✨ FLOATING HEARTS
+const bg = document.getElementById("bgCanvas");
+const bctx = bg.getContext("2d");
+
+bg.width = window.innerWidth;
+bg.height = window.innerHeight;
+
+let bgHearts = [];
+
+for (let i = 0; i < 70; i++) {
+    bgHearts.push({
+        x: Math.random() * bg.width,
+        y: Math.random() * bg.height,
+        size: Math.random() * 3 + 1,
+        speed: Math.random() * 0.6 + 0.2
+    });
+}
+
+function drawMiniHeart(x, y, s) {
+    bctx.beginPath();
+    bctx.moveTo(x, y);
+    bctx.bezierCurveTo(x, y - s, x - s, y - s, x - s, y);
+    bctx.bezierCurveTo(x - s, y + s, x, y + s, x, y + s * 2);
+    bctx.bezierCurveTo(x, y + s, x + s, y + s, x + s, y);
+    bctx.bezierCurveTo(x + s, y - s, x, y - s, x, y);
+
+    bctx.fillStyle = "rgba(255, 107, 129, 0.18)";
+    bctx.fill();
+}
+
+function animateBG() {
+    bctx.clearRect(0, 0, bg.width, bg.height);
+
+    bgHearts.forEach(h => {
+        drawMiniHeart(h.x, h.y, h.size);
+        h.y -= h.speed;
+
+        if (h.y < 0) {
+            h.y = bg.height;
+            h.x = Math.random() * bg.width;
+        }
+    });
+
+    requestAnimationFrame(animateBG);
+}
+
+animateBG();
+
+// Resize fix
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    bg.width = window.innerWidth;
+    bg.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
